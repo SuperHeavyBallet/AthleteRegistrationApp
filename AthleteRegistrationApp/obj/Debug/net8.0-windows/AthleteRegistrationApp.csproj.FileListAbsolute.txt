@@ -1,0 +1,16 @@
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\bin\Debug\net8.0-windows\AthleteRegistrationApp.exe
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\bin\Debug\net8.0-windows\AthleteRegistrationApp.deps.json
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\bin\Debug\net8.0-windows\AthleteRegistrationApp.runtimeconfig.json
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\bin\Debug\net8.0-windows\AthleteRegistrationApp.dll
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\bin\Debug\net8.0-windows\AthleteRegistrationApp.pdb
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\obj\Debug\net8.0-windows\AthleteRegistrationApp.Form1.resources
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\obj\Debug\net8.0-windows\AthleteRegistrationApp.csproj.GenerateResource.cache
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\obj\Debug\net8.0-windows\AthleteRegistrationApp.GeneratedMSBuildEditorConfig.editorconfig
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\obj\Debug\net8.0-windows\AthleteRegistrationApp.AssemblyInfoInputs.cache
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\obj\Debug\net8.0-windows\AthleteRegistrationApp.AssemblyInfo.cs
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\obj\Debug\net8.0-windows\AthleteRegistrationApp.csproj.CoreCompileInputs.cache
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\obj\Debug\net8.0-windows\AthleteRegistrationApp.dll
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\obj\Debug\net8.0-windows\refint\AthleteRegistrationApp.dll
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\obj\Debug\net8.0-windows\AthleteRegistrationApp.pdb
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\obj\Debug\net8.0-windows\AthleteRegistrationApp.genruntimeconfig.cache
+D:\Programming\AthleteRegistrationApp\AthleteRegistrationApp\obj\Debug\net8.0-windows\ref\AthleteRegistrationApp.dll
