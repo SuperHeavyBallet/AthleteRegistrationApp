@@ -35,7 +35,6 @@
             label3 = new Label();
             textBoxBodyweight = new TextBox();
             label4 = new Label();
-            textBoxClub = new TextBox();
             label5 = new Label();
             checkBoxLeft = new CheckBox();
             checkBoxRight = new CheckBox();
@@ -48,24 +47,19 @@
             checkBoxFemale = new CheckBox();
             label7 = new Label();
             groupBox1 = new GroupBox();
+            comboBoxClub = new ComboBox();
             dateTimePickerDoB = new DateTimePicker();
             groupBox2 = new GroupBox();
-            listBoxAllAthletes = new ListBox();
-            groupBoxAllAthletes = new GroupBox();
             buttonSubmitData = new Button();
             buttonClearForm = new Button();
-            groupBox4 = new GroupBox();
-            listBoxAllMaster = new ListBox();
-            groupBoxAllSenior = new GroupBox();
-            listBoxAllSenior = new ListBox();
-            groupBoxAllAmateur = new GroupBox();
-            listBoxAllAmateur = new ListBox();
+            groupBox7 = new GroupBox();
+            treeViewClubs = new TreeView();
+            treeViewAllAthletes = new TreeView();
+            groupBox8 = new GroupBox();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
-            groupBoxAllAthletes.SuspendLayout();
-            groupBox4.SuspendLayout();
-            groupBoxAllSenior.SuspendLayout();
-            groupBoxAllAmateur.SuspendLayout();
+            groupBox7.SuspendLayout();
+            groupBox8.SuspendLayout();
             SuspendLayout();
             // 
             // textBoxFirstName
@@ -124,13 +118,6 @@
             label4.Size = new Size(32, 15);
             label4.TabIndex = 7;
             label4.Text = "Club";
-            // 
-            // textBoxClub
-            // 
-            textBoxClub.Location = new Point(133, 142);
-            textBoxClub.Name = "textBoxClub";
-            textBoxClub.Size = new Size(242, 23);
-            textBoxClub.TabIndex = 6;
             // 
             // label5
             // 
@@ -241,6 +228,7 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(comboBoxClub);
             groupBox1.Controls.Add(dateTimePickerDoB);
             groupBox1.Controls.Add(textBoxFirstName);
             groupBox1.Controls.Add(label1);
@@ -249,7 +237,6 @@
             groupBox1.Controls.Add(label2);
             groupBox1.Controls.Add(textBoxBodyweight);
             groupBox1.Controls.Add(label3);
-            groupBox1.Controls.Add(textBoxClub);
             groupBox1.Controls.Add(label4);
             groupBox1.Location = new Point(12, 26);
             groupBox1.Name = "groupBox1";
@@ -257,6 +244,15 @@
             groupBox1.TabIndex = 23;
             groupBox1.TabStop = false;
             groupBox1.Text = "Athlete Data";
+            // 
+            // comboBoxClub
+            // 
+            comboBoxClub.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            comboBoxClub.AutoCompleteSource = AutoCompleteSource.ListItems;
+            comboBoxClub.Location = new Point(133, 142);
+            comboBoxClub.Name = "comboBoxClub";
+            comboBoxClub.Size = new Size(242, 23);
+            comboBoxClub.TabIndex = 36;
             // 
             // dateTimePickerDoB
             // 
@@ -284,25 +280,6 @@
             groupBox2.TabStop = false;
             groupBox2.Text = "Athlete Categories";
             // 
-            // listBoxAllAthletes
-            // 
-            listBoxAllAthletes.FormattingEnabled = true;
-            listBoxAllAthletes.ItemHeight = 15;
-            listBoxAllAthletes.Location = new Point(6, 20);
-            listBoxAllAthletes.Name = "listBoxAllAthletes";
-            listBoxAllAthletes.Size = new Size(156, 349);
-            listBoxAllAthletes.TabIndex = 25;
-            // 
-            // groupBoxAllAthletes
-            // 
-            groupBoxAllAthletes.Controls.Add(listBoxAllAthletes);
-            groupBoxAllAthletes.Location = new Point(402, 26);
-            groupBoxAllAthletes.Name = "groupBoxAllAthletes";
-            groupBoxAllAthletes.Size = new Size(168, 386);
-            groupBoxAllAthletes.TabIndex = 26;
-            groupBoxAllAthletes.TabStop = false;
-            groupBoxAllAthletes.Text = "All Athletes";
-            // 
             // buttonSubmitData
             // 
             buttonSubmitData.Location = new Point(176, 388);
@@ -323,74 +300,49 @@
             buttonClearForm.UseVisualStyleBackColor = true;
             buttonClearForm.Click += buttonClearForm_Click;
             // 
-            // groupBox4
+            // groupBox7
             // 
-            groupBox4.Controls.Add(listBoxAllMaster);
-            groupBox4.Location = new Point(576, 26);
-            groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(159, 386);
-            groupBox4.TabIndex = 29;
-            groupBox4.TabStop = false;
-            groupBox4.Text = "All Master";
+            groupBox7.Controls.Add(treeViewClubs);
+            groupBox7.Location = new Point(824, 34);
+            groupBox7.Name = "groupBox7";
+            groupBox7.Size = new Size(419, 378);
+            groupBox7.TabIndex = 35;
+            groupBox7.TabStop = false;
+            groupBox7.Text = "Clubs";
             // 
-            // listBoxAllMaster
+            // treeViewClubs
             // 
-            listBoxAllMaster.FormattingEnabled = true;
-            listBoxAllMaster.ItemHeight = 15;
-            listBoxAllMaster.Location = new Point(6, 20);
-            listBoxAllMaster.Name = "listBoxAllMaster";
-            listBoxAllMaster.Size = new Size(143, 349);
-            listBoxAllMaster.TabIndex = 25;
+            treeViewClubs.Location = new Point(8, 22);
+            treeViewClubs.Name = "treeViewClubs";
+            treeViewClubs.Size = new Size(405, 350);
+            treeViewClubs.TabIndex = 0;
             // 
-            // groupBoxAllSenior
+            // treeViewAllAthletes
             // 
-            groupBoxAllSenior.Controls.Add(listBoxAllSenior);
-            groupBoxAllSenior.Location = new Point(741, 26);
-            groupBoxAllSenior.Name = "groupBoxAllSenior";
-            groupBoxAllSenior.Size = new Size(159, 386);
-            groupBoxAllSenior.TabIndex = 30;
-            groupBoxAllSenior.TabStop = false;
-            groupBoxAllSenior.Text = "All Senior";
+            treeViewAllAthletes.Location = new Point(6, 22);
+            treeViewAllAthletes.Name = "treeViewAllAthletes";
+            treeViewAllAthletes.Size = new Size(406, 350);
+            treeViewAllAthletes.TabIndex = 36;
             // 
-            // listBoxAllSenior
+            // groupBox8
             // 
-            listBoxAllSenior.FormattingEnabled = true;
-            listBoxAllSenior.ItemHeight = 15;
-            listBoxAllSenior.Location = new Point(6, 20);
-            listBoxAllSenior.Name = "listBoxAllSenior";
-            listBoxAllSenior.Size = new Size(143, 349);
-            listBoxAllSenior.TabIndex = 25;
-            // 
-            // groupBoxAllAmateur
-            // 
-            groupBoxAllAmateur.Controls.Add(listBoxAllAmateur);
-            groupBoxAllAmateur.Location = new Point(906, 26);
-            groupBoxAllAmateur.Name = "groupBoxAllAmateur";
-            groupBoxAllAmateur.Size = new Size(159, 386);
-            groupBoxAllAmateur.TabIndex = 31;
-            groupBoxAllAmateur.TabStop = false;
-            groupBoxAllAmateur.Text = "All Amateur";
-            // 
-            // listBoxAllAmateur
-            // 
-            listBoxAllAmateur.FormattingEnabled = true;
-            listBoxAllAmateur.ItemHeight = 15;
-            listBoxAllAmateur.Location = new Point(6, 20);
-            listBoxAllAmateur.Name = "listBoxAllAmateur";
-            listBoxAllAmateur.Size = new Size(143, 349);
-            listBoxAllAmateur.TabIndex = 25;
+            groupBox8.Controls.Add(treeViewAllAthletes);
+            groupBox8.Location = new Point(399, 34);
+            groupBox8.Name = "groupBox8";
+            groupBox8.Size = new Size(419, 378);
+            groupBox8.TabIndex = 27;
+            groupBox8.TabStop = false;
+            groupBox8.Text = "All Categories";
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1431, 450);
-            Controls.Add(groupBoxAllAmateur);
-            Controls.Add(groupBoxAllSenior);
-            Controls.Add(groupBox4);
+            ClientSize = new Size(1431, 749);
+            Controls.Add(groupBox8);
+            Controls.Add(groupBox7);
             Controls.Add(buttonClearForm);
             Controls.Add(buttonSubmitData);
-            Controls.Add(groupBoxAllAthletes);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Name = "Form1";
@@ -399,10 +351,8 @@
             groupBox1.PerformLayout();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
-            groupBoxAllAthletes.ResumeLayout(false);
-            groupBox4.ResumeLayout(false);
-            groupBoxAllSenior.ResumeLayout(false);
-            groupBoxAllAmateur.ResumeLayout(false);
+            groupBox7.ResumeLayout(false);
+            groupBox8.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -415,7 +365,6 @@
         private Label label3;
         private TextBox textBoxBodyweight;
         private Label label4;
-        private TextBox textBoxClub;
         private Label label5;
         private CheckBox checkBoxLeft;
         private CheckBox checkBoxRight;
@@ -429,16 +378,13 @@
         private Label label7;
         private GroupBox groupBox1;
         private GroupBox groupBox2;
-        private ListBox listBoxAllAthletes;
-        private GroupBox groupBoxAllAthletes;
         private Button buttonSubmitData;
         private Button buttonClearForm;
         private DateTimePicker dateTimePickerDoB;
-        private GroupBox groupBox4;
-        private ListBox listBoxAllMaster;
-        private GroupBox groupBoxAllSenior;
-        private ListBox listBoxAllSenior;
-        private GroupBox groupBoxAllAmateur;
-        private ListBox listBoxAllAmateur;
+        private GroupBox groupBox7;
+        private TreeView treeViewAllAthletes;
+        private GroupBox groupBox8;
+        private TreeView treeViewClubs;
+        private ComboBox comboBoxClub;
     }
 }

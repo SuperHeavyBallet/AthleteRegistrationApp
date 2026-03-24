@@ -7,33 +7,49 @@ namespace AthleteRegistrationApp
         public Form1()
         {
             InitializeComponent();
+
+            SetupClubComboBox();
+
+            InitializePool(0, 200);
+            SetupTreeViewCategories();
         }
 
         private List<Athlete> athletes = new List<Athlete>();
+
+        private void SetupClubComboBox()
+        {
+            comboBoxClub.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            comboBoxClub.AutoCompleteSource = AutoCompleteSource.ListItems;
+            comboBoxClub.DropDownStyle = ComboBoxStyle.DropDown;
+        }
 
         private void buttonSubmitData_Click(object sender, EventArgs e)
         {
 
             try
             {
-                string firstName = textBoxFirstName.Text;
-                string lastName = textBoxLastName.Text;
-                string club = textBoxClub.Text;
+                string firstName = textBoxFirstName.Text.Trim();
+                string lastName = textBoxLastName.Text.Trim();
+                string club = comboBoxClub.Text.Trim();
 
                 decimal bodyweight = decimal.Parse(textBoxBodyweight.Text);
                 DateTime dob = DateTime.Parse(dateTimePickerDoB.Text);
 
-                var groups = new List<Group>();
-                if (checkBoxMaster.Checked) groups.Add(Group.Master);
-                if (checkBoxSenior.Checked) groups.Add(Group.Senior);
-                if (checkBoxAmateur.Checked) groups.Add(Group.Amateur);
-                if (checkBoxJunior23.Checked) groups.Add(Group.Junior23);
-                if (checkBoxJunior19.Checked) groups.Add(Group.Junior19);
-                if (checkBoxFemale.Checked) groups.Add(Group.Female);
+                var groups = Groups.Empty;
+
+                if (checkBoxMaster.Checked) groups = Groups.Master;
+                if (checkBoxSenior.Checked) groups = Groups.Senior;
+                if (checkBoxAmateur.Checked) groups = Groups.Amateur;
+                if (checkBoxJunior23.Checked) groups = Groups.Junior23;
+                if (checkBoxJunior19.Checked) groups = Groups.Junior19;
+                if (checkBoxFemale.Checked) groups = Groups.Female;
 
                 var arms = new List<Arm>();
                 if (checkBoxLeft.Checked) arms.Add(Arm.Left);
                 if (checkBoxRight.Checked) arms.Add(Arm.Right);
+
+                int number = DrawRandomNumber();
+                
 
                 Athlete athlete = new Athlete(
                     firstName,
@@ -43,10 +59,23 @@ namespace AthleteRegistrationApp
                     club,
                     groups,
                     arms
+             
                 );
 
+                athlete.Number = number;
+
                 athletes.Add(athlete);
-                RefreshLists();
+
+                string key = $"{athlete.Group}|{Arm.Right}|{athlete.WeightCategory}";
+                categoryNodes[key].Nodes.Add(athlete.ToString());
+
+                if(!NodeExists(athlete.Club, treeViewClubs.Nodes))
+                {
+                    AddNewClubNode(athlete.Club);
+                }
+
+                clubNodes[athlete.Club].Nodes.Add(athlete.ToString());
+                
 
                 ClearInputForm();
 
@@ -58,27 +87,73 @@ namespace AthleteRegistrationApp
 
         }
 
-        private void RefreshLists()
+        public bool NodeExists(string nodeText, TreeNodeCollection nodes)
         {
-            listBoxAllAthletes.Items.Clear();
-            listBoxAllMaster.Items.Clear();
-            listBoxAllSenior.Items.Clear();
-            listBoxAllAmateur.Items.Clear();
-
-            foreach (var athlete in athletes)
+            foreach(TreeNode node in nodes)
             {
-                listBoxAllAthletes.Items.Add(athlete);
+                if(node.Text == nodeText) return true;
 
-                if (athlete.Groups.Contains(Group.Master))
-                    listBoxAllMaster.Items.Add(athlete);
+                if(NodeExists(nodeText, node.Nodes)) return true;
+                
+            }
+            return false;
+        }
 
-                if (athlete.Groups.Contains(Group.Senior))
-                    listBoxAllSenior.Items.Add(athlete);
+        private Dictionary<string, TreeNode> categoryNodes = new Dictionary<string, TreeNode>();
+        private Dictionary<string, TreeNode> clubNodes = new Dictionary<string, TreeNode>();
 
-                if (athlete.Groups.Contains(Group.Amateur))
-                    listBoxAllAmateur.Items.Add(athlete);
+        private void AddNewClubNode(string newClub)
+        {
+            TreeNode clubNode = treeViewClubs.Nodes.Add(newClub);
+            string key = newClub;
+            clubNodes[key] = clubNode;
+
+            comboBoxClub.Items.Add(newClub);
+
+        }
+
+        private void SetupTreeViewCategories()
+        {
+            treeViewAllAthletes.Nodes.Clear();
+            categoryNodes.Clear();
+
+            string[] standardCategories = { "-60", "-70", "-80", "-90", "-100", "-110", "+110" };
+            string[] amateurCategories = { "-70", "-80", "-90", "+90" };
+            string[] femaleCategories = { "-50", "-60", "-70", "+70" };
+            Arm[] arms = { Arm.Right, Arm.Left };
+
+            var groupConfigs = new[]
+            {
+                    new { Groups = new[] { Groups.Master, Groups.Senior, Groups.Junior23, Groups.Junior19 }, Categories = standardCategories },
+                    new { Groups = new[] { Groups.Amateur }, Categories = amateurCategories },
+                    new { Groups = new[] { Groups.Female }, Categories = femaleCategories }
+            };
+
+            
+
+            foreach (var config in groupConfigs)
+            {
+                foreach (Groups group in config.Groups)
+                {
+                    TreeNode groupNode = treeViewAllAthletes.Nodes.Add(group.ToString());
+
+                    foreach (Arm arm in arms)
+                    {
+                        TreeNode armNode = groupNode.Nodes.Add(arm.ToString());
+
+                        foreach (string category in config.Categories)
+                        {
+                            TreeNode categoryNode = armNode.Nodes.Add(category);
+
+                            string key = $"{group}|{arm}|{category}";
+                            categoryNodes[key] = categoryNode;
+                        }
+                    }
+                }
             }
         }
+
+   
 
         private void buttonClearForm_Click(object sender, EventArgs e)
         {
@@ -91,7 +166,7 @@ namespace AthleteRegistrationApp
             textBoxLastName.Text = string.Empty;
             textBoxBodyweight.Text = string.Empty;
             dateTimePickerDoB.Text = string.Empty;
-            textBoxClub.Text = string.Empty;
+            comboBoxClub.Text = string.Empty;
 
             checkBoxMaster.Checked = false;
             checkBoxJunior19.Checked = false;
@@ -103,6 +178,33 @@ namespace AthleteRegistrationApp
             checkBoxRight.Checked = false;
         }
 
-   
+        private List<int> numberPool = new List<int>();
+        private Random rng = new Random();
+
+        private void InitializePool(int min, int max)
+        {
+            numberPool.Clear();
+
+            for (int i = min; i <= max; i++)
+            {
+                numberPool.Add(i);
+            }
+        }
+
+        private int DrawRandomNumber()
+        {
+            if (numberPool.Count == 0)
+                throw new InvalidOperationException("No numbers left in pool");
+
+            int index = rng.Next(0, numberPool.Count);
+            int value = numberPool[index];
+
+            numberPool.RemoveAt(index);
+
+            return value;
+        }
+
+
+
     }
 }
