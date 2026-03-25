@@ -1,0 +1,80 @@
+[
+  {
+    "FirstName": "Dragan",
+    "LastName": "Cenejac",
+    "Bodyweight": 89,
+    "DateOfBirth": "2026-03-11T00:00:00",
+    "Club": "Dinamo",
+    "Group": "Master",
+    "Arms": [
+      "Left",
+      "Right"
+    ],
+    "Number": 140
+  },
+  {
+    "FirstName": "Darko",
+    "LastName": "Sreckovic",
+    "Bodyweight": 89,
+    "DateOfBirth": "2026-06-13T00:00:00",
+    "Club": "Dinamo",
+    "Group": "Senior",
+    "Arms": [
+      "Left",
+      "Right"
+    ],
+    "Number": 155
+  },
+  {
+    "FirstName": "Marko",
+    "LastName": "Pesic",
+    "Bodyweight": 78,
+    "DateOfBirth": "2026-03-25T00:00:00",
+    "Club": "Dinamo",
+    "Group": "Senior",
+    "Arms": [
+      "Right"
+    ],
+    "Number": 54
+  },
+  {
+    "FirstName": "Marko",
+    "LastName": "Lakicevic",
+    "Bodyweight": 88,
+    "DateOfBirth": "2026-03-25T00:00:00",
+    "Club": "Belgrade Warriors",
+    "Group": "Senior",
+    "Arms": [
+      "Left",
+      "Right"
+    ],
+    "Number": 95
+  },
+  {
+    "FirstName": "Mr",
+    "LastName": "Vuk",
+    "Bodyweight": 95,
+    "DateOfBirth": "2026-03-25T00:00:00",
+    "Club": "Vuko",
+    "Group": "Senior",
+    "Arms": [
+      "Left",
+      "Right"
+    ],
+    "Number": 184
+  },
+  {
+    "FirstName": "Mrd",
+    "LastName": "Vuki",
+    "Bodyweight": 65,
+    "DateOfBirth": "2026-03-25T00:00:00",
+    "Club": "Vuka",
+    "Group": "Female",
+    "Arms": [
+      "Left",
+      "Right"
+    ],
+    "Number": 66
+  }
+
+]

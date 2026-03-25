@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AthleteRegistrationApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+816614a79d97bf9ad484bd26e48f8bd216db6dde")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d94fa9e1a425fc86088dcb476a0b05fb5b6fb38e")]
 [assembly: System.Reflection.AssemblyProductAttribute("AthleteRegistrationApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AthleteRegistrationApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

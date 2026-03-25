@@ -1,4 +1,6 @@
 using System.Runtime.InteropServices.Marshalling;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace AthleteRegistrationApp
 {
@@ -12,6 +14,22 @@ namespace AthleteRegistrationApp
 
             InitializePool(0, 200);
             SetupTreeViewCategories();
+            CheckExistingFile();
+        }
+
+        private void CheckExistingFile()
+        {
+            if (File.Exists("athletes.json"))
+            {
+                string json = File.ReadAllText("athletes.json");
+
+                var options = new JsonSerializerOptions();
+                options.Converters.Add(new JsonStringEnumConverter());
+
+                athletes = JsonSerializer.Deserialize<List<Athlete>>(json, options) ?? new List<Athlete>();
+
+                RebuildAllViewsFromAthletes();
+            }
         }
 
         private List<Athlete> athletes = new List<Athlete>();
@@ -49,7 +67,7 @@ namespace AthleteRegistrationApp
                 if (checkBoxRight.Checked) arms.Add(Arm.Right);
 
                 int number = DrawRandomNumber();
-                
+
 
                 Athlete athlete = new Athlete(
                     firstName,
@@ -59,23 +77,26 @@ namespace AthleteRegistrationApp
                     club,
                     groups,
                     arms
-             
+
                 );
 
                 athlete.Number = number;
 
                 athletes.Add(athlete);
 
-                string key = $"{athlete.Group}|{Arm.Right}|{athlete.WeightCategory}";
-                categoryNodes[key].Nodes.Add(athlete.ToString());
+                foreach (Arm arm in athlete.Arms)
+                {
+                    string key = $"{athlete.Group}|{arm}|{athlete.WeightCategory}";
+                    categoryNodes[key].Nodes.Add(athlete.ToString());
+                }
 
-                if(!NodeExists(athlete.Club, treeViewClubs.Nodes))
+                if (!NodeExists(athlete.Club, treeViewClubs.Nodes))
                 {
                     AddNewClubNode(athlete.Club);
                 }
 
                 clubNodes[athlete.Club].Nodes.Add(athlete.ToString());
-                
+                ExportDataToJSON();
 
                 ClearInputForm();
 
@@ -89,12 +110,12 @@ namespace AthleteRegistrationApp
 
         public bool NodeExists(string nodeText, TreeNodeCollection nodes)
         {
-            foreach(TreeNode node in nodes)
+            foreach (TreeNode node in nodes)
             {
-                if(node.Text == nodeText) return true;
+                if (node.Text == nodeText) return true;
 
-                if(NodeExists(nodeText, node.Nodes)) return true;
-                
+                if (NodeExists(nodeText, node.Nodes)) return true;
+
             }
             return false;
         }
@@ -129,7 +150,7 @@ namespace AthleteRegistrationApp
                     new { Groups = new[] { Groups.Female }, Categories = femaleCategories }
             };
 
-            
+
 
             foreach (var config in groupConfigs)
             {
@@ -153,7 +174,7 @@ namespace AthleteRegistrationApp
             }
         }
 
-   
+
 
         private void buttonClearForm_Click(object sender, EventArgs e)
         {
@@ -203,8 +224,90 @@ namespace AthleteRegistrationApp
 
             return value;
         }
+        private void ExportDataToJSON()
+        {
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true
+            };
 
+            options.Converters.Add(new JsonStringEnumConverter());
 
+            string json = JsonSerializer.Serialize(athletes, options);
 
+            System.Diagnostics.Debug.WriteLine(json);
+            File.WriteAllText("athletes.json", json);
+        }
+
+        private void buttonImportList_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                using OpenFileDialog openFileDialog = new OpenFileDialog();
+
+                openFileDialog.Title = "Import Athlete List";
+                openFileDialog.Filter = "JSON files (*.json)|*.json|All files (*.*)|*.*";
+                openFileDialog.InitialDirectory = Application.StartupPath;
+
+                if (openFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    string jsonString = File.ReadAllText(openFileDialog.FileName);
+
+                    var options = new JsonSerializerOptions();
+                    options.Converters.Add(new JsonStringEnumConverter());
+
+                    List<Athlete>? importedAthletes =
+                        JsonSerializer.Deserialize<List<Athlete>>(jsonString, options);
+
+                    if (importedAthletes == null)
+                    {
+                        MessageBox.Show("File could not be loaded.");
+                        return;
+                    }
+
+                    athletes = importedAthletes;
+
+                    RebuildAllViewsFromAthletes();
+
+                    MessageBox.Show("Athlete list imported successfully.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Import failed: {ex.Message}");
+            }
+        }
+
+        private void RebuildAllViewsFromAthletes()
+        {
+            treeViewAllAthletes.Nodes.Clear();
+            treeViewClubs.Nodes.Clear();
+            comboBoxClub.Items.Clear();
+            clubNodes.Clear();
+
+            SetupTreeViewCategories();
+
+            foreach (Athlete athlete in athletes)
+            {
+                foreach (Arm arm in athlete.Arms)
+                {
+                    string key = $"{athlete.Group}|{arm}|{athlete.WeightCategory}";
+
+                    if (categoryNodes.ContainsKey(key))
+                    {
+                        categoryNodes[key].Nodes.Add(athlete.ToString());
+                    }
+                }
+
+                if (!clubNodes.ContainsKey(athlete.Club))
+                {
+                    AddNewClubNode(athlete.Club);
+                }
+
+                clubNodes[athlete.Club].Nodes.Add(athlete.ToString());
+            }
+        }
     }
+
+
 }

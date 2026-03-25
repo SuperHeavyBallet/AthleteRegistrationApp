@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Security.Cryptography.X509Certificates;
+using System.Text.Json.Serialization;
 
 public enum Groups
 {
@@ -23,18 +24,16 @@ public enum Arm
 
 public class Athlete
 {
-	public string FirstName { get; }
-    public string LastName { get; }
-    public decimal Bodyweight { get; }
-    public DateTime DateOfBirth { get; }
-    public string Club { get; }
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+    public decimal Bodyweight { get; set; }
+    public DateTime DateOfBirth { get; set; }
+    public string Club { get; set; }
+    public Groups Group { get; set; }
+    public List<Arm> Arms { get; set; }
+    public int Number { get; set; }
 
-    public Groups Group { get; }
-    public List<Arm> Arms { get; }
 
-    public string WeightCategory { get; }
-
-    public int Number { get; set;  }
 
 
 
@@ -71,7 +70,7 @@ public class Athlete
         Group = group;
         Arms = arms;
 
-        WeightCategory = GetWeightCategory(bodyWeight, group);
+
 
         
         
@@ -114,9 +113,14 @@ public class Athlete
         }
     }
 
+    [JsonIgnore]
     public string FullName => $"{FirstName} {LastName}";
 
+    [JsonIgnore]
     public string ArmsDisplay => string.Join(", ", Arms);
+
+    [JsonIgnore]
+    public string WeightCategory => GetWeightCategory(Bodyweight, Group);
 
     public override string ToString()
     {

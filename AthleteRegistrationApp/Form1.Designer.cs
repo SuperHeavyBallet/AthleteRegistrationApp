@@ -56,6 +56,7 @@
             treeViewClubs = new TreeView();
             treeViewAllAthletes = new TreeView();
             groupBox8 = new GroupBox();
+            buttonImportList = new Button();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox7.SuspendLayout();
@@ -238,7 +239,7 @@
             groupBox1.Controls.Add(textBoxBodyweight);
             groupBox1.Controls.Add(label3);
             groupBox1.Controls.Add(label4);
-            groupBox1.Location = new Point(12, 26);
+            groupBox1.Location = new Point(12, 58);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(381, 187);
             groupBox1.TabIndex = 23;
@@ -273,7 +274,7 @@
             groupBox2.Controls.Add(checkBoxSenior);
             groupBox2.Controls.Add(checkBoxAmateur);
             groupBox2.Controls.Add(checkBoxJunior23);
-            groupBox2.Location = new Point(12, 219);
+            groupBox2.Location = new Point(12, 251);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(381, 163);
             groupBox2.TabIndex = 24;
@@ -282,7 +283,7 @@
             // 
             // buttonSubmitData
             // 
-            buttonSubmitData.Location = new Point(176, 388);
+            buttonSubmitData.Location = new Point(176, 420);
             buttonSubmitData.Name = "buttonSubmitData";
             buttonSubmitData.Size = new Size(217, 24);
             buttonSubmitData.TabIndex = 27;
@@ -292,7 +293,7 @@
             // 
             // buttonClearForm
             // 
-            buttonClearForm.Location = new Point(12, 388);
+            buttonClearForm.Location = new Point(12, 420);
             buttonClearForm.Name = "buttonClearForm";
             buttonClearForm.Size = new Size(101, 24);
             buttonClearForm.TabIndex = 28;
@@ -303,7 +304,7 @@
             // groupBox7
             // 
             groupBox7.Controls.Add(treeViewClubs);
-            groupBox7.Location = new Point(824, 34);
+            groupBox7.Location = new Point(824, 66);
             groupBox7.Name = "groupBox7";
             groupBox7.Size = new Size(419, 378);
             groupBox7.TabIndex = 35;
@@ -327,18 +328,29 @@
             // groupBox8
             // 
             groupBox8.Controls.Add(treeViewAllAthletes);
-            groupBox8.Location = new Point(399, 34);
+            groupBox8.Location = new Point(399, 66);
             groupBox8.Name = "groupBox8";
             groupBox8.Size = new Size(419, 378);
             groupBox8.TabIndex = 27;
             groupBox8.TabStop = false;
             groupBox8.Text = "All Categories";
             // 
+            // buttonImportList
+            // 
+            buttonImportList.Location = new Point(12, 12);
+            buttonImportList.Name = "buttonImportList";
+            buttonImportList.Size = new Size(217, 24);
+            buttonImportList.TabIndex = 36;
+            buttonImportList.Text = "Import List";
+            buttonImportList.UseVisualStyleBackColor = true;
+            buttonImportList.Click += buttonImportList_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1431, 749);
+            Controls.Add(buttonImportList);
             Controls.Add(groupBox8);
             Controls.Add(groupBox7);
             Controls.Add(buttonClearForm);
@@ -386,5 +398,6 @@
         private GroupBox groupBox8;
         private TreeView treeViewClubs;
         private ComboBox comboBoxClub;
+        private Button buttonImportList;
     }
 }

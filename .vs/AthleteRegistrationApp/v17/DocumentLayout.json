@@ -3,8 +3,20 @@
   "WorkspaceRootPath": "D:\\Programming\\AthleteRegistrationApp\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{107DDD7D-AD0B-4793-B8B3-D85F4833A6EA}|AthleteRegistrationApp\\AthleteRegistrationApp.csproj|d:\\programming\\athleteregistrationapp\\athleteregistrationapp\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{107DDD7D-AD0B-4793-B8B3-D85F4833A6EA}|AthleteRegistrationApp\\AthleteRegistrationApp.csproj|solutionrelative:athleteregistrationapp\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{107DDD7D-AD0B-4793-B8B3-D85F4833A6EA}|AthleteRegistrationApp\\AthleteRegistrationApp.csproj|d:\\programming\\athleteregistrationapp\\athleteregistrationapp\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{107DDD7D-AD0B-4793-B8B3-D85F4833A6EA}|AthleteRegistrationApp\\AthleteRegistrationApp.csproj|solutionrelative:athleteregistrationapp\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Programming\\AthleteRegistrationApp\\AthleteRegistrationApp\\bin\\Debug\\net8.0-windows\\athletes.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:AthleteRegistrationApp\\bin\\Debug\\net8.0-windows\\athletes.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{107DDD7D-AD0B-4793-B8B3-D85F4833A6EA}|AthleteRegistrationApp\\AthleteRegistrationApp.csproj|d:\\programming\\athleteregistrationapp\\athleteregistrationapp\\athletedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{107DDD7D-AD0B-4793-B8B3-D85F4833A6EA}|AthleteRegistrationApp\\AthleteRegistrationApp.csproj|solutionrelative:athleteregistrationapp\\athletedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,7 +26,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -22,7 +34,46 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AthleteData.cs",
+              "DocumentMoniker": "D:\\Programming\\AthleteRegistrationApp\\AthleteRegistrationApp\\AthleteData.cs",
+              "RelativeDocumentMoniker": "AthleteRegistrationApp\\AthleteData.cs",
+              "ToolTip": "D:\\Programming\\AthleteRegistrationApp\\AthleteRegistrationApp\\AthleteData.cs",
+              "RelativeToolTip": "AthleteRegistrationApp\\AthleteData.cs",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T20:05:33.568Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "athletes.json",
+              "DocumentMoniker": "D:\\Programming\\AthleteRegistrationApp\\AthleteRegistrationApp\\bin\\Debug\\net8.0-windows\\athletes.json",
+              "RelativeDocumentMoniker": "AthleteRegistrationApp\\bin\\Debug\\net8.0-windows\\athletes.json",
+              "ToolTip": "D:\\Programming\\AthleteRegistrationApp\\AthleteRegistrationApp\\bin\\Debug\\net8.0-windows\\athletes.json",
+              "RelativeToolTip": "AthleteRegistrationApp\\bin\\Debug\\net8.0-windows\\athletes.json",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAYwEkAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-25T19:55:11.903Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "D:\\Programming\\AthleteRegistrationApp\\AthleteRegistrationApp\\Form1.cs",
+              "RelativeDocumentMoniker": "AthleteRegistrationApp\\Form1.cs",
+              "ToolTip": "D:\\Programming\\AthleteRegistrationApp\\AthleteRegistrationApp\\Form1.cs",
+              "RelativeToolTip": "AthleteRegistrationApp\\Form1.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAAAA8AAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T19:45:57.149Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "Form1.cs [Design]",
               "DocumentMoniker": "D:\\Programming\\AthleteRegistrationApp\\AthleteRegistrationApp\\Form1.cs",
               "RelativeDocumentMoniker": "AthleteRegistrationApp\\Form1.cs",
